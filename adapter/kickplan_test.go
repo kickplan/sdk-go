@@ -324,8 +324,8 @@ func TestCreateAccount(t *testing.T) {
 		}
 
 		return &http.Response{
-			StatusCode: http.StatusAccepted,
-			Body:       io.NopCloser(bytes.NewReader([]byte(``))),
+			StatusCode: http.StatusOK,
+			Body:       io.NopCloser(bytes.NewReader([]byte(`{"key":"key","name":"Name"}`))),
 		}, nil
 	}
 
@@ -334,5 +334,21 @@ func TestCreateAccount(t *testing.T) {
 	err := adapter.CreateAccount(context.Background(), "key", "Name", "free", "pro")
 	if err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestCreateAccountError(t *testing.T) {
+	DoFunc = func(_ *http.Request) (*http.Response, error) {
+		return &http.Response{
+			StatusCode: http.StatusBadRequest,
+			Body:       io.NopCloser(bytes.NewReader([]byte(`{"type":"INVALID_INPUT"}`))),
+		}, nil
+	}
+
+	adapter := Kickplan{client: &mockClient{}, endpoint: "https://api.domain.com"}
+
+	err := adapter.CreateAccount(context.Background(), "key", "Name")
+	if err == nil {
+		t.Fatal("expected an error when the account is rejected, got nil")
 	}
 }

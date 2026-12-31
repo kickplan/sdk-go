@@ -306,7 +306,7 @@ func (k *Kickplan) CreateAccount(ctx context.Context, key, name string, planKeys
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusAccepted {
+	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("unexpected status code: %d", resp.StatusCode)
 	}
 
