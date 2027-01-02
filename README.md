@@ -48,4 +48,13 @@ func main() {
 }
 ```
 
+Create an account and put it on one or more plans:
+
+```go
+err := client.CreateAccount(ctx, "acme", "Acme, Inc.", "pro")
+if err != nil {
+    log.Fatalf("failed to create account: %v", err)
+}
+```
+
 See [examples](examples) for more.
